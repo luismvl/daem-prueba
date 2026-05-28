@@ -112,15 +112,19 @@ Quite el campo `detail` con el stack trace. Ahora solo devuelve un mensaje gener
 
 ## REP-07
 
-**Archivo y linea:**
+**Archivo y linea:** `backend/src/auth/auth.service.ts:13-24`
 
 **Descripcion del problema:**
+El payload del JWT inclua la contraseña del usuario. 
 
 **Impacto:**
+Seguridad. Si alguien obtiene el token, obtiene la contraseña.
 
 **Correccion aplicada:**
+Quite `password` del payload. El token solo lleva `sub`, `email` y `rol`. La contrasena solo se usa para verificar las credenciales, nunca viaja en el token.
 
 **Commit:**
+`fix(auth): REP-07 - no incluir password en el payload del JWT`
 
 ---
 
