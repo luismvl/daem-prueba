@@ -208,6 +208,22 @@ Cambie el `return []` por `throw new Error()` con el codigo y mensaje de estado 
 
 ---
 
+### Hallazgo 6 — Offset incorrecto en `nombreMes`
+
+**Archivo y linea:** `frontend/src/lib/formatters.ts:35`
+
+**Descripcion:**
+La funcion `nombreMes` recibe el mes como 1-12 (enero=1) pero el array `MESES` esta indexado desde 0. Entonces `nombreMes(1)` devolvia "Febrero" en vez de "Enero".
+
+**Correccion:**
+Cambie `MESES[mes]` por `MESES[mes - 1]` para ajustar el offset.
+
+**Commit:**
+`fix(frontend): Basura - corregir offset en nombreMes`
+
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
