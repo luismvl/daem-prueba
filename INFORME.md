@@ -40,15 +40,19 @@ Cambie el `return true` del catch por `throw new UnauthorizedException('Token in
 
 ## REP-03
 
-**Archivo y linea:**
+**Archivo y linea:** `frontend/src/components/EmpresaSelector.tsx:11-13`
 
 **Descripcion del problema:**
+La funcion `getFreshness` tiene la logica invertida.
 
 **Impacto:**
+Experiencia de usuario. El indicador de frescura es la forma principal de ver si los datos estan al dia, y al estar al reves puede llevar a tomar decisiones con informacion desactualizada.
 
 **Correccion aplicada:**
+Inverti las condiciones: si `diff < 5` minutos retorna `'ok'`, si `diff < 30` retorna `'warning'`, y cualquier otra cosa `'stale'`. Ahora los colores coinciden con la antiguedad real de los datos.
 
 **Commit:**
+`fix(frontend): REP-03 - corregir logica de frescura invertida en EmpresaSelector`
 
 ---
 
