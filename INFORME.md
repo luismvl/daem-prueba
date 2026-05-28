@@ -148,6 +148,21 @@ Cree los archivos que faltaban: `vite.config.ts` con el plugin de React, `tsconf
 
 ---
 
+### Hallazgo 2 — SQL Injection en el endpoint de resumen
+
+**Archivo y linea:** `backend/src/empresas/empresas.service.ts:41-47`
+
+**Descripcion:**
+La query del metodo `getResumen` interpolaba las variables directamente en el SQL.
+
+**Correccion:**
+Reemplace la interpolacion por parametros preparados: `$1`, `$2`, `$3` con los valores pasados en un array al segundo argumento de `pool.query`.
+
+**Commit:**
+`fix(backend): Hallazgo - usar parametros SQL en getResumen para evitar injection`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
