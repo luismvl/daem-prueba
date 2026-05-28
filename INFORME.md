@@ -193,6 +193,21 @@ Defini un tipo `LoginResponse` con la forma `{ access_token: string }`
 
 ---
 
+### Hallazgo 5 — `fetchEmpresas` retorna array vacio en vez de lanzar error
+
+**Archivo y linea:** `frontend/src/services/api.ts:34`
+
+**Descripcion:**
+Cuando el servidor devolvia 401 o 500, `fetchEmpresas` retornaba un array vacio sin decir por que. Eso hacia que el usuario vea una pantalla vacia en vez de un mensaje de error.
+
+**Correccion:**
+Cambie el `return []` por `throw new Error()` con el codigo y mensaje de estado del servidor.
+
+**Commit:**
+`fix(frontend): Hallazgo - lanzar error en vez de retornar array vacio en fetchEmpresas`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
