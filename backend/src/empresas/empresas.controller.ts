@@ -1,6 +1,6 @@
 import {
   Controller, Get, Param, Query, UseGuards,
-  HttpException, HttpStatus,
+  HttpException, HttpStatus, BadRequestException,
 } from '@nestjs/common';
 import { IsNumberString, IsOptional } from 'class-validator';
 import { JwtGuard } from '../auth/jwt.guard';
@@ -46,9 +46,9 @@ export class EmpresasController {
       ? parseInt(query.mes, 10)
       : now.getMonth() + 1;
 
-    // BUG-07: No hay validacion de rango para mes (1-12) ni ejercicio
-    // Un mes=0 o mes=13 devuelve resultados vacios sin error — confunde al cliente
-    // Deberia validar: if (mes < 1 || mes > 12) throw BadRequestException
+    if (mes < 1 || mes > 12) {
+      throw new BadRequestException('El mes debe estar entre 1 y 12');
+    }
 
     try {
       return await this.empresasService.getResumen(id, ejercicio, mes);

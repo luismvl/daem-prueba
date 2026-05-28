@@ -150,16 +150,31 @@ Cree los archivos que faltaban: `vite.config.ts` con el plugin de React, `tsconf
 
 ### Hallazgo 2 — SQL Injection en el endpoint de resumen
 
-**Archivo y linea:** `backend/src/empresas/empresas.service.ts:41-47`
+**Archivo y linea:** `backend/src/empresas/empresas.service.ts:38-50`
 
 **Descripcion:**
-La query del metodo `getResumen` interpolaba las variables directamente en el SQL.
+La query del metodo `getResumen` interpolaba las variables directamente en el SQL: `WHERE empresa_id = '${empresaId}'`. Un atacante podia injectar SQL malicioso en esos parametros.
 
 **Correccion:**
 Reemplace la interpolacion por parametros preparados: `$1`, `$2`, `$3` con los valores pasados en un array al segundo argumento de `pool.query`.
 
 **Commit:**
 `fix(backend): Hallazgo - usar parametros SQL en getResumen para evitar injection`
+
+---
+
+### Hallazgo 3 — Falta validacion de rango para mes y ejercicio
+
+**Archivo y linea:** `backend/src/empresas/empresas.controller.ts:49-51`
+
+**Descripcion:**
+El endpoint de resumen no validaba que mes estuviera entre 1 y 12. Un cliente podia mandar mes=0 o mes=13 y la query devolvia resultados vacios sin ningun error, confundiendo al usuario.
+
+**Correccion:**
+Agregue una validacion: si mes < 1 o mes > 12, lanzo `BadRequestException` con un mensaje claro indicando que el mes debe estar entre 1 y 12.
+
+**Commit:**
+`fix(backend): Hallazgo - validar rango de mes en endpoint de resumen`
 
 ---
 
