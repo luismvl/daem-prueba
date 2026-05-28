@@ -253,6 +253,21 @@ Agregue una funcion `handleUnauthorized()` que limpia el token y redirige a `/`.
 
 ---
 
+### Hallazgo 9 — Ruta 404 sin feedback para el usuario
+
+**Archivo y linea:** `frontend/src/App.tsx:23`
+
+**Descripcion:**
+Si el usuario navegaba a una ruta que no existia, la pantalla quedaba completamente en blanco sin ningun mensaje. No habia pagina 404 ni nada que indicara que la pagina no existe.
+
+**Correccion:**
+Agregue un componente `NotFound` en `pages/NotFound.tsx` que muestra "404 - Pagina no encontrada" con un enlace para volver al inicio. Lo asocie a la ruta con `path="*"`.
+
+**Commit:**
+`fix(frontend): Hallazgo - agregar pagina 404 con feedback para rutas inexistentes`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
