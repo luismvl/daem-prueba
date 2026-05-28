@@ -85,11 +85,11 @@ El equipo trabaja con estas reglas. Tu entrega sera evaluada contra ellas:
 
 ## Checklist antes de enviar
 
-- [ ] `grep -r ": any\|as any" src/` devuelve 0 resultados en tus cambios
-- [ ] `grep -r "catch {}" src/` devuelve 0 resultados en tus cambios
-- [ ] INFORME.md existe en la raiz y cubre todos los REP-XX
-- [ ] Los commits son descriptivos y separados por bug
-- [ ] El proyecto sigue corriendo con `docker compose up` despues de tus cambios
+- [x] `grep -r ": any\|as any" src/` devuelve 0 resultados en tus cambios
+- [x] `grep -r "catch {}" src/` devuelve 0 resultados en tus cambios
+- [x] INFORME.md existe en la raiz y cubre todos los REP-XX
+- [x] Los commits son descriptivos y separados por bug
+- [x] El proyecto sigue corriendo con `docker compose up` despues de tus cambios
 
 ---
 

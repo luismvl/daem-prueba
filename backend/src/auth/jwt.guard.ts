@@ -3,13 +3,14 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
+import { JwtPayload } from './auth.service';
 
 @Injectable()
 export class JwtGuard implements CanActivate {
   constructor(private jwtService: JwtService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context.switchToHttp().getRequest<Request>();
+    const request = context.switchToHttp().getRequest<Request & { user: JwtPayload }>();
     const authHeader = request.headers['authorization'];
 
     if (!authHeader) {
@@ -18,8 +19,8 @@ export class JwtGuard implements CanActivate {
 
     const token = authHeader.replace('Bearer ', '');
     try {
-      const payload = await this.jwtService.verifyAsync(token);
-      (request as any).user = payload;
+      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
+      request.user = payload;
       return true;
     } catch {
       throw new UnauthorizedException('Token invalido');
