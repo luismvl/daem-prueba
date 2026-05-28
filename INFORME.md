@@ -221,6 +221,20 @@ Cambie `MESES[mes]` por `MESES[mes - 1]` para ajustar el offset.
 **Commit:**
 `fix(frontend): Basura - corregir offset en nombreMes`
 
+---
+
+### Hallazgo 7 — `toFixed` sobre string sin convertir a number
+
+**Archivo y linea:** `backend/src/reportess/reportes.service.ts:48`
+
+**Descripcion:**
+La funcion `formatearImporte` usaba `(importe as number).toFixed(2)` sin importar el tipo. Si `importe` llegaba como string desde la DB, el casteo con `as number` no convertia realmente el valor, y `toFixed` podia dar un resultado incorrecto o fallar.
+
+**Correccion:**
+Use `Number(importe).toFixed(2)` para convertir explicitamente el valor a numero antes de formatear.
+
+**Commit:**
+`fix(backend): Basura - convertir a number antes de toFixed en formatearImporte`
 
 ---
 
