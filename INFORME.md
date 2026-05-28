@@ -76,15 +76,19 @@ Agregue un bloque condicional que renderiza un mensaje de error en rojo cuando `
 
 ## REP-05
 
-**Archivo y linea:**
+**Archivo y linea:** `backend/src/empresas/empresas.service.ts:14-18`
 
 **Descripcion del problema:**
+La query traia todas las empresas y luego las filtraba en memoria con. Con muchas empresas eso es ineficiente porque se carga toda la tabla a memoria innecesariamente.
 
 **Impacto:**
+Rendimiento. A medida que crece la base de datos, el endpoint se vuelve cada vez mas lento y consume mucha memoria.
 
 **Correccion aplicada:**
+Agregue `WHERE activa = true` a la query SQL y quite el filtro en memoria. Ahora la base de datos filtra directamente y solo devuelve las empresas que importan.
 
 **Commit:**
+`fix(backend): REP-05 - filtrar empresas activas directamente en la query SQL`
 
 ---
 
