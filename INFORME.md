@@ -94,15 +94,19 @@ Agregue `WHERE activa = true` a la query SQL y quite el filtro en memoria. Ahora
 
 ## REP-06
 
-**Archivo y linea:**
+**Archivo y linea:** `backend/src/empresas/empresas.controller.ts:32`
 
 **Descripcion del problema:**
+El catch del endpoint `findAll` devolvia el `error.stack` en el campo `detail` de la respuesta HTTP. Eso expone rutas internas, versiones de librerias y la estructura del codigo al cliente.
 
 **Impacto:**
+Seguridad. Un atacante puede usar esa informacion para entender como esta armado el sistema y encontrar vulnerabilidades.
 
 **Correccion aplicada:**
+Quite el campo `detail` con el stack trace. Ahora solo devuelve un mensaje generico: 'Error al obtener empresas'.
 
 **Commit:**
+`fix(backend): REP-06 - no exponer stack trace en errores del endpoint de empresas`
 
 ---
 
