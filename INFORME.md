@@ -178,6 +178,21 @@ Agregue una validacion: si mes < 1 o mes > 12, lanzo `BadRequestException` con u
 
 ---
 
+### Hallazgo 4 — Uso de `as any` en el response del login
+
+**Archivo y linea:** `frontend/src/services/api.ts:10-23`
+
+**Descripcion:**
+La funcion `login` usaba `as any`. Eso viola el estandar de codigo y pierde toda la verificacion de tipos.
+
+**Correccion:**
+Defini un tipo `LoginResponse` con la forma `{ access_token: string }`
+
+**Commit:**
+`fix(frontend): Hallazgo - usar tipo LoginResponse para el response del login`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
