@@ -58,15 +58,19 @@ Inverti las condiciones: si `diff < 5` minutos retorna `'ok'`, si `diff < 30` re
 
 ## REP-04
 
-**Archivo y linea:**
+**Archivo y linea:** `frontend/src/components/EmpresaSelector.tsx:52-57`
 
 **Descripcion del problema:**
+Cuando hay un error el componente termina el loading y muestra un grid vacio, dejando al usuario sin saber que paso.
 
 **Impacto:**
+Experiencia de usuario. Una pantalla en blanco sin feedback hace que el usuario piense que la app esta rota o que no hay empresas, cuando en realidad hubo un fallo de red o del servidor.
 
 **Correccion aplicada:**
+Agregue un bloque condicional que renderiza un mensaje de error en rojo cuando `error !== null`, antes de mostrar el grid de empresas.
 
 **Commit:**
+`fix(frontend): REP-04 - mostrar mensaje de error cuando falla la carga de empresas`
 
 ---
 
