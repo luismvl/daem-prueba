@@ -1,25 +1,22 @@
-# INFORME.md — [Tu nombre]
-
-> Completa este documento para cada bug encontrado.
-> Una explicacion honesta y razonada vale mas que una correccion sin justificacion.
+# INFORME.md — Luis Vela
 
 ---
 
 ## REP-01
 
-**Archivo y linea:** <!-- ej: backend/src/auth/jwt.guard.ts:25 -->
+**Archivo y linea:** `backend/src/auth/jwt.guard.ts:17-20`
 
 **Descripcion del problema:**
-<!-- Que ocurre exactamente y por que es un problema -->
+Si llega una peticion sin token, el guard devuelve un error que incluye la ruta del endpoint y la IP del cliente. Eso no le importa al usuario y si a alguien que esta escaneando la API se filtra información interna.
 
 **Impacto:**
-<!-- Seguridad / rendimiento / experiencia de usuario / otro -->
+Seguridad. Filtrar paths e IPs internas ayuda a un atacante a mapear la infraestructura sin siquiera estar autenticado.
 
 **Correccion aplicada:**
-<!-- Que cambiaste y por que -->
+Cambie el mensaje a algo generico: `'Token no encontrado'`. Asi el error sigue siendo util para debug pero no cuenta nada sobre la red.
 
 **Commit:**
-<!-- Hash o nombre del commit con la correccion -->
+`fix(auth): REP-01 - mensaje de error generico en JwtGuard sin token`
 
 ---
 
@@ -111,13 +108,19 @@
 
 <!-- Si encontraste bugs adicionales no listados en los reportes, documentalos aqui -->
 
-### Hallazgo 1
+### Hallazgo 1 — Faltaba la configuracion de build del frontend
 
 **Archivo y linea:**
+Faltaban varios archivos de configuracion en la raiz del frontend: `vite.config.ts`, `tsconfig.json`, `tailwind.config.ts`, `postcss.config.js`, y `src/index.css`.
 
 **Descripcion:**
+El frontend ni siquiera arrancaba. Al hacer `docker compose up` daba `ReferenceError: React is not defined` porque Vite no tenia activado el plugin de React. Tampoco habia `tsconfig.json`, asi que TypeScript no reconocia el JSX. Y aunque Tailwind estaba en las dependencias, sin `tailwind.config.ts` y `postcss.config.js` los estilos simplemente no se aplicaban.
 
 **Correccion:**
+Cree los archivos que faltaban: `vite.config.ts` con el plugin de React, `tsconfig.json` con soporte para JSX, los configs de Tailwind y PostCSS, y el `index.css` con las directivas de Tailwind. Tambien lo importe en `main.tsx` para que se cargue en la app.
+
+**Commit:**
+`feat(frontend): estructura funcional del portal — login, router, dashboard y config Vite`
 
 ---
 
