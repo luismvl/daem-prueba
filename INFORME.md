@@ -22,15 +22,19 @@ Cambie el mensaje a algo generico: `'Token no encontrado'`. Asi el error sigue s
 
 ## REP-02
 
-**Archivo y linea:**
+**Archivo y linea:** `backend/src/auth/jwt.guard.ts:25`
 
 **Descripcion del problema:**
+El `catch` del `jwtService.verifyAsync()` esta vacio y retorna `true`. Eso significa que cualquier token expirado, malformado o con firma incorrecta pasa el guard como si fuera valido.
 
 **Impacto:**
+Seguridad. Un atacante puede acceder a cualquier endpoint protegido con un token inventado o un token viejo que ya deberia estar invalidado.
 
 **Correccion aplicada:**
+Cambie el `return true` del catch por `throw new UnauthorizedException('Token invalido')`. Ahora si la verificacion del JWT falla por cualquier motivo, la peticion se rechaza.
 
 **Commit:**
+`fix(auth): REP-02 - rechazar tokens expirados o invalidos en JwtGuard`
 
 ---
 
@@ -120,7 +124,7 @@ El frontend ni siquiera arrancaba. Al hacer `docker compose up` daba `ReferenceE
 Cree los archivos que faltaban: `vite.config.ts` con el plugin de React, `tsconfig.json` con soporte para JSX, los configs de Tailwind y PostCSS, y el `index.css` con las directivas de Tailwind. Tambien lo importe en `main.tsx` para que se cargue en la app.
 
 **Commit:**
-`feat(frontend): estructura funcional del portal — login, router, dashboard y config Vite`
+`hot reload del compose y estructura funcional del frontend. estaba incompleto`
 
 ---
 
