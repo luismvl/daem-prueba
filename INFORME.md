@@ -268,6 +268,21 @@ Agregue un componente `NotFound` en `pages/NotFound.tsx` que muestra "404 - Pagi
 
 ---
 
+### Hallazgo 10 — `ResumenChart` desconectado del dashboard
+
+**Archivo y linea:** `frontend/src/components/ResumenChart.tsx`
+
+**Descripcion:**
+El componente `ResumenChart` existia pero no se usaba en ninguna pantalla. El dashboard solo mostraba tarjetas con numeros, sin ninguna visualizacion grafica.
+
+**Correccion:**
+Importe y conecte `ResumenChart` en `DashboardPage`. El componente usa sus datos de ejemplo internos para mostrar la evolucion mensual.
+
+**Commit:**
+`feat(frontend): conectar ResumenChart en el dashboard`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**

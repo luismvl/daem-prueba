@@ -14,7 +14,7 @@ interface DatoGrafico {
 }
 
 interface ResumenChartProps {
-  datos: DatoGrafico[];
+  datos?: DatoGrafico[];
   // TODO: anadir prop de ejercicio cuando se conecte al estado global
 }
 

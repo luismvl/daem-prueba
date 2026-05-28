@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EmpresaSelector } from '../components/EmpresaSelector';
+import { ResumenChart } from '../components/ResumenChart';
 import { fetchResumen } from '../services/api';
 import type { Empresa, ResumenFinanciero } from '../types';
 import { formatImporte } from '../lib/formatters';
@@ -71,26 +72,32 @@ export function DashboardPage() {
             )}
 
             {resumen && (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div className="rounded-lg border bg-white p-4">
-                  <p className="text-sm text-gray-500">Ingresos</p>
-                  <p className="text-xl font-semibold text-green-700">
-                    {formatImporte(resumen.total_ingresos)}
-                  </p>
+              <>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  <div className="rounded-lg border bg-white p-4">
+                    <p className="text-sm text-gray-500">Ingresos</p>
+                    <p className="text-xl font-semibold text-green-700">
+                      {formatImporte(resumen.total_ingresos)}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border bg-white p-4">
+                    <p className="text-sm text-gray-500">Gastos</p>
+                    <p className="text-xl font-semibold text-red-700">
+                      {formatImporte(resumen.total_gastos)}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border bg-white p-4">
+                    <p className="text-sm text-gray-500">Resultado</p>
+                    <p className={`text-xl font-semibold ${resumen.resultado >= 0 ? 'text-green-700' : 'text-red-700'}`}>
+                      {formatImporte(resumen.resultado)}
+                    </p>
+                  </div>
                 </div>
-                <div className="rounded-lg border bg-white p-4">
-                  <p className="text-sm text-gray-500">Gastos</p>
-                  <p className="text-xl font-semibold text-red-700">
-                    {formatImporte(resumen.total_gastos)}
-                  </p>
+
+                <div className="mt-6">
+                  <ResumenChart />
                 </div>
-                <div className="rounded-lg border bg-white p-4">
-                  <p className="text-sm text-gray-500">Resultado</p>
-                  <p className={`text-xl font-semibold ${resumen.resultado >= 0 ? 'text-green-700' : 'text-red-700'}`}>
-                    {formatImporte(resumen.resultado)}
-                  </p>
-                </div>
-              </div>
+              </>
             )}
           </div>
         )}
