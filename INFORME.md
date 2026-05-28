@@ -283,10 +283,36 @@ Importe y conecte `ResumenChart` en `DashboardPage`. El componente usa sus datos
 
 ---
 
+### Hallazgo 11 — Uso de `as any` en JwtGuard
+
+**Archivo y linea:** `backend/src/auth/jwt.guard.ts:22`
+
+**Descripcion:**
+El codigo usaba `(request as any).user = payload` para asignar el usuario al request. Eso viola el estandar de codigo de "cero :any ni as any".
+
+**Correccion:**
+Cambie el tipo del request a `Request & { user: unknown }` y quite el `as any`. Ahora la asignacion es `request.user = payload` sin casteo inseguro.
+
+**Commit:**
+`fix(backend): Hallazgo - corregir uso de as any en JwtGuard`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**
+- WebSockets para tiempo real
+- Refresh tokens para no expirar sesiones mientras el usuario trabaja
+- Sistema de auth centralizado en el frontend (interceptores, contexto de usuario)
+- Tests unitarios y de integracion
+- Paginacion en el listado de empresas cuando haya muchas
+- Poder cambiar ejercicio y mes desde el frontend para ver resumenes de otros periodos
+- Validacion de inputs con Zod o similar en el frontend
 
 **Que regla del estandar de codigo fue mas dificil de cumplir y por que:**
+Ninguna fue realmente dificil porque son reglas que aplico de forma natural al escribir codigo. Lo demas fue mecánico: el SQL injection se arreglo una vez con parametros, y el `as any` en el JwtGuard se corrigio tipando el request correctamente.
 
 **Alguna decision tecnica que tomaste y quieras explicar:**
+Logout automático en 401. Lo hice porque sin eso, si el token expiraba, el usuario quedaba clavado en el dashboard sin saber que pasaba.
+
+Sobre el ResumenChart con datos de ejemplo: no implementé un endpoint anual nuevo porque es una prueba tecnica y el alcance era corregir bugs. El componente ya venia con datos de ejemplo listos para usar, asi que simplemente use eso. En un proyecto real haría un endpoint que devuelva los 12 meses de una vez.
