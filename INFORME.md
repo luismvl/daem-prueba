@@ -238,6 +238,21 @@ Use `Number(importe).toFixed(2)` para convertir explicitamente el valor a numero
 
 ---
 
+### Hallazgo 8 — No se hacia logout cuando el token era invalido
+
+**Archivo y linea:** `frontend/src/services/api.ts:10-12, 38-41, 62-65`
+
+**Descripcion:**
+Cuando el backend devolvia 401 (token expirado o invalido), el frontend seguia con el token guardado en localStorage y el usuario quedaba atorado en el dashboard sin saber que pasaba. No habia ninguna redireccion al login.
+
+**Correccion:**
+Agregue una funcion `handleUnauthorized()` que limpia el token y redirige a `/`. La llamo en `fetchEmpresas` y `fetchResumen` cuando `res.status === 401`.
+
+**Commit:**
+`fix(frontend): Hallazgo - hacer logout automatico cuando el backend devuelve 401`
+
+---
+
 ## Reflexion final
 
 **Que cambiarias si tuvieras mas tiempo:**

@@ -2,9 +2,13 @@ import type { Empresa, ResumenFinanciero } from '../types';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 
-// Recupera el token del localStorage
 function getToken(): string {
   return localStorage.getItem('token') ?? '';
+}
+
+function handleUnauthorized(): void {
+  localStorage.removeItem('token');
+  window.location.href = '/';
 }
 
 interface LoginResponse {
@@ -30,6 +34,11 @@ export async function fetchEmpresas(): Promise<Empresa[]> {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
 
+  if (res.status === 401) {
+    handleUnauthorized();
+    throw new Error('Sesion expirada');
+  }
+
   if (!res.ok) {
     throw new Error(`Error ${res.status}: ${res.statusText}`);
   }
@@ -51,6 +60,11 @@ export async function fetchResumen(
     `${BASE_URL}/empresas/${empresaId}/resumen?${params}`,
     { headers: { Authorization: `Bearer ${getToken()}` } },
   );
+
+  if (res.status === 401) {
+    handleUnauthorized();
+    throw new Error('Sesion expirada');
+  }
 
   if (!res.ok) throw new Error(`Error ${res.status}`);
   return res.json() as Promise<ResumenFinanciero>;
